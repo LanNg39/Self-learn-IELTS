@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Tự Học – Speaking & Writing</title>
+<meta name="description" content="Luyện IELTS Speaking và Writing miễn phí: chấm điểm, chỉ lỗi ngữ pháp, từ vựng, cấu trúc câu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="logo">🎯 IELTS Tự Học <small>Speaking · Writing</small></div>
+    <nav class="main" id="mainNav">
+      <button data-tab="speaking" class="on">🎙️ Speaking</button>
+      <button data-tab="writing">✍️ Writing</button>
+      <button data-tab="learn">📚 Học</button>
+      <button data-tab="progress">📈 Tiến độ & Sổ lỗi</button>
+      <button data-tab="settings">⚙️ Cài đặt</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="envWarn" class="warnbox hidden" style="margin-bottom:14px"></div>
+
+  <!-- ===================== SPEAKING ===================== -->
+  <section id="tab-speaking">
+    <div class="subnav" id="spNav">
+      <button data-sub="practice" class="on">Luyện từng câu</button>
+      <button data-sub="mock">Thi thử 3 phần</button>
+    </div>
+
+    <div id="sp-practice">
+      <div class="card">
+        <div class="row">
+          <div><label class="f">Phần thi</label>
+            <select id="pPart"><option value="1">Part 1 – câu hỏi ngắn</option><option value="2">Part 2 – cue card</option><option value="3">Part 3 – thảo luận</option></select></div>
+          <div class="grow"><label class="f" id="pTopicLbl">Chủ đề</label><select id="pTopic" style="width:100%"></select></div>
+          <div id="pTypeWrap" class="hidden"><label class="f">Dạng câu Part 3</label><select id="pType"></select></div>
+          <div style="align-self:end" class="row">
+            <button class="btn sec" id="pNext">🎲 Câu khác</button>
+            <button class="btn sec" id="pGen" title="Dùng AI tạo câu hỏi mới theo chủ đề">✨ AI tạo câu</button>
+          </div>
+        </div>
+        <p class="muted" style="margin:8px 0 0" id="pCount"></p>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <div class="card">
+            <span class="tag blue" id="pTag"></span><span class="tag" id="pTypeTag"></span>
+            <div class="q" id="pQ"></div>
+            <div class="row">
+              <button class="btn sec" id="pSpeak">🔊 Nghe câu hỏi</button>
+              <button class="btn" id="pRec">⏺ Bắt đầu nói</button>
+              <span id="pStatus" class="row" style="gap:8px"></span>
+              <span class="timer" id="pTimer" style="margin-left:auto">0:00</span>
+            </div>
+            <label class="f" style="margin-top:12px">Bản ghi lời bạn nói (sửa được nếu máy nghe sai – nhưng đừng sửa lỗi ngữ pháp của chính mình)</label>
+            <textarea id="pText" placeholder="Bấm “Bắt đầu nói” và trả lời bằng tiếng Anh… hoặc gõ câu trả lời vào đây."></textarea>
+            <div class="interim" id="pInterim"></div>
+            <audio id="pAudio" controls class="hidden" style="width:100%;margin-top:6px"></audio>
+            <div class="row" style="margin-top:10px">
+              <button class="btn" id="pGrade">📊 Chấm điểm</button>
+              <button class="btn sec" id="pClear">Xoá</button>
+            </div>
+          </div>
+          <div id="pResult"></div>
+        </div>
+        <div class="sticky"><div class="card" id="pTips"></div></div>
+      </div>
+    </div>
+
+    <div id="sp-mock" class="hidden">
+      <div class="card" id="mockIntro">
+        <h3>Thi thử IELTS Speaking (~12–14 phút)</h3>
+        <p>Part 1: 2 chủ đề × 3 câu · Part 2: 1 phút chuẩn bị + tối đa 2 phút nói · Part 3: 4 câu nối tiếp chủ đề Part 2. Nói xong mỗi câu bấm “Câu tiếp”. Cuối bài máy chấm tổng.</p>
+        <button class="btn" id="mStart">Bắt đầu thi thử</button>
+      </div>
+      <div class="card hidden" id="mockRun">
+        <div class="row"><span class="tag blue" id="mTag"></span><span class="muted" id="mProg"></span><span class="timer" id="mTimer" style="margin-left:auto">0:00</span></div>
+        <div class="q" id="mQ"></div>
+        <p class="muted" id="mHint"></p>
+        <div class="row">
+          <button class="btn sec" id="mSpeak">🔊 Nghe lại</button>
+          <button class="btn" id="mRec">⏺ Bắt đầu nói</button>
+          <button class="btn sec" id="mNext">Câu tiếp ➜</button>
+        </div>
+        <textarea id="mText" style="margin-top:10px" placeholder="Bản ghi lời nói…"></textarea>
+        <div class="interim" id="mInterim"></div>
+      </div>
+      <div id="mResult"></div>
+    </div>
+  </section>
+
+  <!-- ===================== WRITING ===================== -->
+  <section id="tab-writing" class="hidden">
+    <div class="subnav" id="wrNav">
+      <button data-mode="t2" class="on">Task 2 – Essay</button>
+      <button data-mode="t1">Task 1 – Academic (biểu đồ)</button>
+      <button data-mode="gt">Task 1 – General (thư)</button>
+      <button data-mode="free">Viết tự do (Write & Improve)</button>
+    </div>
+
+    <div class="card" id="wFilters"></div>
+
+    <div class="grid2">
+      <div>
+        <div class="card" id="wPromptCard"></div>
+        <div class="card">
+          <div class="row">
+            <span class="wc" id="wWc">0 từ</span>
+            <span class="muted" id="wSaved"></span>
+            <span style="margin-left:auto" class="row">
+              <select id="wTimeSel"><option value="0">Không bấm giờ</option><option value="20">20 phút</option><option value="40">40 phút</option><option value="60">60 phút</option></select>
+              <button class="btn sec sm" id="wTimerBtn">▶ Bấm giờ</button>
+              <span class="timer" id="wTimer" style="font-size:22px">0:00</span>
+            </span>
+          </div>
+          <textarea class="essay" id="wText" style="margin-top:10px" spellcheck="false" placeholder="Viết bài của bạn ở đây… (đã tắt kiểm tra chính tả của trình duyệt để giống phòng thi)"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="btn" id="wCheck">🔍 Chấm điểm & chỉ lỗi</button>
+            <button class="btn sec" id="wQuick" title="Chỉ tìm lỗi ngữ pháp, chính tả, từ vựng – không chấm band">⚡ Chỉ kiểm tra lỗi</button>
+            <button class="btn sec" id="wClear">Xoá bài</button>
+            <span class="versions" id="wVersions" style="margin-left:auto"></span>
+          </div>
+        </div>
+        <div id="wResult"></div>
+      </div>
+      <div class="sticky"><div class="card" id="wHelp"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== HỌC ===================== -->
+  <section id="tab-learn" class="hidden">
+    <div class="subnav" id="lnNav"></div>
+    <div id="lnBody"></div>
+  </section>
+
+  <!-- ===================== TIẾN ĐỘ ===================== -->
+  <section id="tab-progress" class="hidden">
+    <div id="prBody"></div>
+  </section>
+
+  <!-- ===================== CÀI ĐẶT ===================== -->
+  <section id="tab-settings" class="hidden">
+    <div class="card">
+      <h3>Bộ chấm điểm AI</h3>
+      <div class="row">
+        <div><label class="f">Nhà cung cấp</label>
+          <select id="sProv"><option value="gemini">Google Gemini (miễn phí, cần API key)</option><option value="ollama">Ollama (chạy offline trên máy)</option></select></div>
+      </div>
+      <div id="gemBox" style="margin-top:12px">
+        <label class="f">Gemini API key – lấy miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Key chỉ lưu trong trình duyệt này, không gửi đi đâu ngoài Google.</label>
+        <input id="sKey" type="password" style="width:100%" placeholder="AIza..." autocomplete="off">
+        <div class="row" style="margin-top:10px">
+          <div class="grow"><label class="f">Model</label><select id="sModel" style="width:100%"><option value="gemini-flash-latest">gemini-flash-latest</option></select></div>
+          <button class="btn sec" id="sLoad" style="align-self:end">Tải danh sách model</button>
+        </div>
+      </div>
+      <div id="olBox" class="hidden" style="margin-top:12px">
+        <div class="row">
+          <div class="grow"><label class="f">Địa chỉ Ollama</label><input id="sOlUrl" style="width:100%" value="http://localhost:11434"></div>
+          <div class="grow"><label class="f">Tên model</label><input id="sOlModel" style="width:100%" value="qwen2.5:7b"></div>
+        </div>
+        <p class="muted">Chạy Ollama với biến môi trường <code>OLLAMA_ORIGINS=*</code> để trang gọi được. Chỉ dùng được khi mở trang trên chính máy chạy Ollama.</p>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="sSave">Lưu</button>
+        <button class="btn sec" id="sTest">Thử kết nối</button>
+        <span id="sMsg" class="muted"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Giọng đọc & nhận giọng nói</h3>
+      <div class="row">
+        <div><label class="f">Giọng đọc câu hỏi</label><select id="sVoice" style="max-width:320px"></select></div>
+        <div><label class="f">Tốc độ đọc</label><input id="sRate" type="number" min="0.5" max="1.5" step="0.1" value="0.95" style="width:80px"></div>
+        <div><label class="f">Accent nhận giọng</label><select id="sLang"><option value="en-US">en-US</option><option value="en-GB">en-GB</option><option value="en-AU">en-AU</option></select></div>
+        <div><label class="f">Band mục tiêu</label><input id="sTarget" type="number" min="4" max="9" step="0.5" value="7" style="width:80px"></div>
+      </div>
+      <p class="muted">Điểm Pronunciation chỉ là ước lượng từ bản ghi chữ: AI không nghe trực tiếp giọng bạn.</p>
+    </div>
+    <div class="card">
+      <h3>Sao lưu dữ liệu</h3>
+      <p class="muted">Lịch sử, sổ lỗi, bài viết và câu hỏi bạn thêm đều lưu trong trình duyệt. Xuất file để chuyển sang máy khác.</p>
+      <div class="row">
+        <button class="btn sec" id="bExport">⬇ Xuất file sao lưu</button>
+        <label class="btn sec" style="margin:0">⬆ Nhập file sao lưu<input type="file" id="bImport" accept=".json" hidden></label>
+        <button class="btn sec red" id="bReset" style="color:#fff">Xoá toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="data/speaking-data.js"></script>
+<script src="data/writing-data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/speaking.js"></script>
+<script src="assets/writing.js"></script>
+<script src="assets/learn.js"></script>
+<script src="assets/progress.js"></script>
+</body>
+</html>
